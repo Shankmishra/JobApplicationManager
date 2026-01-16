@@ -7,12 +7,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class KafkaProducerService {
-    private KafkaTemplate<String, EventDTO> kafkaTemplate;
+    private KafkaTemplate<String, Object> kafkaTemplate;
 
     @Value("${kafka.topic.document-uploaded}")
     private String topic;
 
-    public KafkaProducerService(KafkaTemplate<String, EventDTO> kafkaTemplate) {
+    public KafkaProducerService(KafkaTemplate<String, Object> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
